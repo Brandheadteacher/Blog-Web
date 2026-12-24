@@ -366,8 +366,9 @@ section{ padding:76px 0; }
 .about-visual{
   aspect-ratio:4/5; background:var(--paper-raised); border:1px solid var(--line);
   position:relative; overflow:hidden; border-radius:16px;
+  display:flex; align-items:center; justify-content:center;
 }
-.about-visual img{ width:100%; height:100%; object-fit:cover; display:block; }
+.about-visual img{ width:45%; height:auto; object-fit:contain; display:block; }
 .about p{ color:var(--ink-soft); font-size:16px; max-width:58ch; }
 .about p strong{ color:var(--ink); }
 .pull{
@@ -638,7 +639,7 @@ footer h4{ font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-
   <section id="o-meni">
     <div class="wrap about">
       <div class="about-visual">
-        <img src="about-collage.jpg" alt="Kolaž stvarnih objava iz rubrike Marketing UP i drugih tiskanih oglasa i članaka Branimira Zoraje" data-i18n-alt="about_visual_alt" width="700" height="700">
+        <img src="about-logo.png" alt="Brandheadteacher logotip — crveni kvadrat" data-i18n-alt="about_visual_alt" width="124" height="120">
       </div>
       <div>
         <p class="eyebrow" data-i18n="about_eyebrow">O meni</p>
@@ -980,7 +981,7 @@ var I18N = {
     hero_lede:'Desetljeća u oglašavanju naučila su me jedno: ništa nije (ne)važnije od oglasne poruke. Ovdje pišem o kampanjama koje su to dokazale — i pomažem brendovima da svoju poruku postave na isti temelj.',
     hero_cta_primary:'Zatraži konzultacije →', hero_cta_secondary:'Pročitaj Svijet reklame',
     proofcard_stamp:'OVJERENO',
-    about_visual_alt:'Kolaž stvarnih objava iz rubrike Marketing UP i drugih tiskanih oglasa i članaka Branimira Zoraje', about_eyebrow:'O meni',
+    about_visual_alt:'Brandheadteacher logotip — crveni kvadrat', about_eyebrow:'O meni',
     about_p1:'<strong>Svijet reklame</strong> je blog o najnovijim kampanjama i trendovima u oglašavanju — pisan iz iskustva u industriji, s linkom na svaki primjer i stalnim naglaskom na to kako oglasna poruka oblikuje marketinšku strategiju.',
     about_p2:'Dvadesetak godina rada na kampanjama i brendovima pretočeno je u jednostavan princip: dobra reklama se može objasniti u jednoj rečenici, a loša se brani stotinama slajdova.',
     about_pull:'"Say yes to your brain" — princip koji vodi svaku analizu na ovom blogu, otkad je prvi put objavljen u rubrici Marketing UP, 2002.',
@@ -1071,7 +1072,7 @@ var I18N = {
     hero_lede:'Decades in advertising taught me one thing: nothing matters more — or less — than the message itself. Here I write about campaigns that proved it, and help brands put their own message on the same foundation.',
     hero_cta_primary:'Request a consultation →', hero_cta_secondary:'Read Svijet Reklame',
     proofcard_stamp:'VERIFIED',
-    about_visual_alt:'A collage of real published articles from the Marketing UP column and other print ads and features by Branimir Zoraja', about_eyebrow:'About',
+    about_visual_alt:'Brandheadteacher logo — red square', about_eyebrow:'About',
     about_p1:'<strong>Svijet Reklame</strong> ("The World of Advertising") is a blog about the latest campaigns and trends in advertising — written from industry experience, linking to every example, with a constant focus on how the advertising message shapes marketing strategy.',
     about_p2:'Twenty-odd years of working on campaigns and brands distilled into one simple principle: a good ad can be explained in a single sentence, while a bad one needs a hundred slides to defend itself.',
     about_pull:'"Say yes to your brain" — the principle behind every analysis on this blog, ever since it first ran in the Marketing UP column back in 2002.',

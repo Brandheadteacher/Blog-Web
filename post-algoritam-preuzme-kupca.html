@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kad algoritam preuzme kupca, što ostaje brendu? — Svijet Reklame</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper: #F6F2E9;
+  --paper-raised: #EFE9DA;
+  --paper-stamp: #E9E1CC;
+  --ink: #1A1714;
+  --ink-soft: #5B5650;
+  --ink-faint: #8C8678;
+  --red: #FF0000;
+  --red-deep: #B30000;
+  --red-soft: #FFE1DE;
+  --line: #D9D0BC;
+  --line-strong: #C6BA9E;
+  --shadow: rgba(32,29,26,0.12);
+  --focus: #1A1714;
+  --serif: "Poppins", "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Poppins", "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", "Courier New", monospace;
+  --maxw: 1180px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper: #1B1916; --paper-raised: #252220; --paper-stamp: #2C2824;
+    --ink: #ECE6D8; --ink-soft: #AFA695; --ink-faint: #7A7367;
+    --red: #FF4A3D; --red-deep: #FF6B5E; --red-soft: #45130F;
+    --line: #3A352E; --line-strong: #4A433A; --shadow: rgba(0,0,0,0.45); --focus: #ECE6D8;
+  }
+}
+:root[data-theme="dark"]{
+  --paper: #1B1916; --paper-raised: #252220; --paper-stamp: #2C2824;
+  --ink: #ECE6D8; --ink-soft: #AFA695; --ink-faint: #7A7367;
+  --red: #FF4A3D; --red-deep: #FF6B5E; --red-soft: #45130F;
+  --line: #3A352E; --line-strong: #4A433A; --shadow: rgba(0,0,0,0.45); --focus: #ECE6D8;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+}
+*{box-sizing:border-box;}
+html{background:var(--paper); scroll-padding-top:84px;}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%; display:block;}
+a{color:var(--red);}
+::selection{background:var(--red-soft); color:var(--ink);}
+
+.wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+@media (max-width:640px){ .wrap{padding:0 18px;} }
+
+.eyebrow{
+  font-family:var(--mono); font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--red-deep); font-weight:700; display:flex; align-items:center; gap:10px;
+}
+.eyebrow::before{ content:none; width:7px; height:7px; border-radius:50%; background:var(--red); flex:none; }
+
+h1,h2,h3{ font-family:var(--serif); font-weight:800; letter-spacing:-0.01em; text-wrap:balance; margin:0; color:var(--ink); }
+
+.btn{
+  font-family:var(--sans); font-weight:800; font-size:14.5px; letter-spacing:0.01em;
+  display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:999px;
+  border:2px solid var(--ink); background:transparent; color:var(--ink); cursor:pointer; text-decoration:none;
+  transition:transform .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.btn:hover{ transform:translateY(-2px); box-shadow:0 14px 26px -14px var(--shadow); }
+.btn:focus-visible{ outline:3px solid var(--focus); outline-offset:2px; }
+.btn-primary{ background:var(--red); border-color:var(--red); color:#fff; box-shadow:0 14px 28px -12px rgba(255,0,0,0.45); }
+.btn-primary:hover{ background:var(--red-deep); border-color:var(--red-deep); box-shadow:0 18px 34px -12px rgba(255,0,0,0.55); }
+.btn-ghost{ border-color:transparent; padding-left:0; padding-right:0; }
+.btn-ghost:hover{ box-shadow:none; text-decoration:underline; transform:none; }
+.btn-sm{ padding:9px 16px; font-size:13px; }
+
+header{
+  position:sticky; top:0; z-index:40;
+  background:color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
+}
+.headerbar{ display:flex; align-items:center; justify-content:space-between; padding:18px 0; gap:20px; }
+.brand-logo-img{ height:55px; width:auto; display:block; }
+nav.primary{ display:flex; align-items:center; gap:30px; }
+nav.primary a{
+  font-family:var(--mono); font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-soft); text-decoration:none;
+}
+nav.primary a:hover{ color:var(--ink); }
+.nav-cta{ display:flex; align-items:center; gap:18px; }
+.lang-switch{ display:flex; align-items:center; gap:2px; font-family:var(--mono); font-size:11.5px; letter-spacing:0.06em; }
+.lang-switch button{
+  background:none; border:none; cursor:pointer; padding:4px 5px;
+  color:var(--ink-faint); font-family:inherit; font-size:inherit; letter-spacing:inherit;
+}
+.lang-switch button[aria-current="true"]{ color:var(--red); font-weight:700; }
+.lang-switch .sep{ color:var(--line-strong); }
+.burger{ display:none; background:none; border:none; cursor:pointer; padding:6px; flex:none; }
+.burger span{ display:block; width:22px; height:2px; background:var(--ink); margin:5px 0; transition:transform .2s ease, opacity .2s ease; }
+.burger[aria-expanded="true"] span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+.burger[aria-expanded="true"] span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+.mobile-nav{ display:none; flex-direction:column; gap:2px; border-top:1px solid var(--line); background:var(--paper); }
+.mobile-nav a{
+  font-family:var(--mono); font-size:13px; letter-spacing:0.06em; text-transform:uppercase;
+  color:var(--ink-soft); text-decoration:none; padding:16px 28px; border-bottom:1px dashed var(--line);
+}
+.mobile-nav a:hover{ color:var(--ink); }
+.mobile-nav.open{ display:flex; }
+@media (max-width:860px){ nav.primary{ display:none; } .burger{ display:block; } }
+@media (min-width:861px){ .mobile-nav{ display:none !important; } }
+
+/* ============ ARTICLE ============ */
+.article-head{ padding:54px 0 36px; }
+.back-link{
+  font-family:var(--mono); font-size:12px; letter-spacing:0.06em; text-transform:uppercase;
+  text-decoration:none; color:var(--ink-soft); display:inline-flex; gap:8px; margin-bottom:28px;
+}
+.back-link:hover{ color:var(--red); }
+.article-title{ font-size:clamp(28px,4.2vw,44px); line-height:1.1; margin-top:16px; max-width:26ch; }
+.article-lede{ font-size:19px; color:var(--ink-soft); max-width:46ch; margin-top:22px; font-weight:600; }
+.byline{
+  display:flex; align-items:center; gap:14px; margin-top:28px;
+  font-family:var(--mono); font-size:12.5px; color:var(--ink-faint); letter-spacing:0.02em;
+}
+.byline strong{ color:var(--ink); font-family:var(--sans); font-weight:700; font-size:14px; letter-spacing:0; }
+.byline .dot{ width:4px; height:4px; border-radius:50%; background:var(--line-strong); flex:none; }
+
+.cover{
+  width:100%; aspect-ratio:16/9; object-fit:cover; border:1px solid var(--line); border-radius:16px;
+  margin:36px 0 0;
+}
+
+.article-body{ max-width:680px; margin:0 auto; padding:48px 28px 20px; }
+.article-body p{ font-size:17.5px; line-height:1.75; color:var(--ink); margin:0 0 22px; }
+.article-body p strong{ font-weight:700; }
+.article-body p em{ font-style:italic; }
+.article-body h2{ font-size:clamp(23px,2.8vw,28px); margin:52px 0 20px; line-height:1.2; }
+.article-body h2 em{ font-style:italic; }
+.article-body .pull{
+  font-family:var(--serif); font-weight:600; font-style:normal; font-size:26px; line-height:1.35;
+  color:var(--ink); border-left:3px solid var(--red); padding-left:24px; margin:40px 0;
+}
+.article-body .q{ font-family:var(--serif); font-weight:600; font-size:21px; color:var(--red-deep); margin:0 0 22px; }
+.article-note{
+  margin-top:50px; padding-top:28px; border-top:1px dashed var(--line-strong);
+  font-style:italic; color:var(--ink-soft); font-size:15px;
+}
+.article-note a{ font-style:normal; }
+.article-share{ display:flex; gap:14px; margin-top:44px; align-items:center; flex-wrap:wrap; }
+.article-share .lbl{ font-family:var(--mono); font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint); }
+
+footer{ border-top:1px solid var(--line); padding:54px 0 36px; margin-top:40px; }
+.foot-grid{ display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px; }
+@media (max-width:760px){ .foot-grid{ grid-template-columns:1fr; gap:30px; } }
+footer h4{ font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 14px; }
+.foot-links{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:9px; }
+.foot-links a{ color:var(--ink-soft); text-decoration:none; font-size:14px; }
+.foot-links a:hover{ color:var(--ink); text-decoration:underline; }
+.foot-social{ display:flex; gap:12px; margin-top:38px; padding-top:28px; border-top:1px dashed var(--line-strong); }
+.foot-social a{
+  width:38px; height:38px; border-radius:50%; flex:none;
+  display:flex; align-items:center; justify-content:center;
+  border:1.5px solid var(--line-strong); color:var(--ink-soft);
+  transition:border-color .15s ease, color .15s ease, background .15s ease, transform .15s ease;
+}
+.foot-social a:hover{ border-color:var(--red); color:var(--red); background:var(--red-soft); transform:translateY(-2px); }
+.foot-social svg{ width:18px; height:18px; fill:currentColor; display:block; }
+.foot-bottom{ display:flex; justify-content:space-between; align-items:center; margin-top:46px; padding-top:22px; border-top:1px solid var(--line); font-size:12.5px; color:var(--ink-faint); flex-wrap:wrap; gap:10px; }
+.foot-legal{ display:flex; gap:18px; flex-wrap:wrap; }
+.foot-legal a{ color:var(--ink-faint); text-decoration:none; font-size:12.5px; }
+.foot-legal a:hover{ color:var(--red); text-decoration:underline; }
+
+html:not([data-lang="en"]) .lang-en{ display:none; }
+html[data-lang="en"] .lang-hr{ display:none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap headerbar">
+    <a href="index.html#top"><img class="brand-logo-img" src="logo.png" width="1285" height="324" alt="Brandheadteacher"></a>
+    <nav class="primary">
+      <a href="index.html#blog" class="lang-hr">Blog</a><a href="index.html#blog" class="lang-en">Blog</a>
+      <a href="index.html#usluge" class="lang-hr">Usluge</a><a href="index.html#usluge" class="lang-en">Services</a>
+      <a href="index.html#suradnja" class="lang-hr">Suradnja</a><a href="index.html#suradnja" class="lang-en">Work With Me</a>
+      <a href="index.html#kontakt" class="lang-hr">Kontakt</a><a href="index.html#kontakt" class="lang-en">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <div class="lang-switch" id="langSwitch">
+        <button type="button" data-lang="hr" aria-current="true">HR</button>
+        <span class="sep">/</span>
+        <button type="button" data-lang="en" aria-current="false">ENG</button>
+      </div>
+      <a class="btn btn-primary btn-sm lang-hr" href="index.html#suradnja">Zatraži konzultacije</a>
+      <a class="btn btn-primary btn-sm lang-en" href="index.html#suradnja">Request a consultation</a>
+      <button class="burger" aria-label="Meni" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html#blog" class="lang-hr">Blog</a><a href="index.html#blog" class="lang-en">Blog</a>
+    <a href="index.html#usluge" class="lang-hr">Usluge</a><a href="index.html#usluge" class="lang-en">Services</a>
+    <a href="index.html#suradnja" class="lang-hr">Suradnja</a><a href="index.html#suradnja" class="lang-en">Work With Me</a>
+    <a href="index.html#kontakt" class="lang-hr">Kontakt</a><a href="index.html#kontakt" class="lang-en">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <article>
+    <div class="wrap article-head">
+      <a class="back-link lang-hr" href="index.html#blog">← Natrag na Svijet reklame</a>
+      <a class="back-link lang-en" href="index.html#blog">← Back to Svijet Reklame</a>
+
+      <p class="eyebrow">Svijet reklame — AI &amp; marketing consulting</p>
+
+      <h1 class="article-title lang-hr">Kad algoritam preuzme kupca, što ostaje brendu?</h1>
+      <h1 class="article-title lang-en">When the Algorithm Takes Over the Customer, What's Left of the Brand?</h1>
+
+      <p class="article-lede lang-hr">Deset lekcija iz 2026. i deset pravila uspješnog brandinga u eri umjetne inteligencije.</p>
+      <p class="article-lede lang-en">Ten lessons from 2026, and ten rules for successful branding in the age of artificial intelligence.</p>
+
+      <div class="byline">
+        <strong>Branimir Zoraja</strong>
+        <span class="dot"></span>
+        <span class="lang-hr">9. studenog 2026.</span><span class="lang-en">November 9, 2026</span>
+        <span class="dot"></span>
+        <span class="lang-hr">16 min čitanja</span><span class="lang-en">16 min read</span>
+      </div>
+    </div>
+
+    <div class="article-body">
+
+      <!-- HR -->
+      <div class="lang-hr">
+        <p>Može li umjetna inteligencija napraviti bolju piletinu od KFC-a?</p>
+        <p>KFC je prošle godine pokrenuo kampanju „KFC vs. AI”. S interneta su prikupili tisuću viralnih recepata za prženu piletinu, unijeli ih u AI model i zadali mu da generira ultimativni recept koji će suprotstaviti svojem 85 godina starom originalnom receptu. U slijepom testiranju uživo u Torontu 88 posto sudionika odabralo je KFC, dokazujući da digitalni algoritmi ne mogu replicirati ljudski okus ili tajnu mješavinu bilja i začina. Kampanja je generirala masovnu digitalnu privlačnost brenda: percepcija kvalitete KFC-a porasla je za 360 posto, naklonost brendu za 112 posto, a vjerojatnost da će kupci preporučiti KFC drugima za 158 posto.</p>
+        <p>Zanimljivo. KFC nije koristio AI kako bi dokazao koliko je umjetna tehnologija pametna. Iskoristio ga je kako bi pokazao zašto je njegov brend vrijedan.</p>
+        <p>I upravo tu počinje najveći paradoks brendinga u 2026. godini. Nikada nije bilo lakše proizvesti slogan, vizual, ambalažu, kampanju ili cijeli identitet brenda. A nikada nije bilo važnije imati nešto što konkurencija ne može jednostavno kopirati.</p>
+        <p>Danas je jasno da umjetna inteligencija ne mijenja samo način na koji radimo brending. Mijenja način na koji kupci otkrivaju, uspoređuju i biraju proizvode.</p>
+        <p>Za trgovce to znači inteligentniju policu, nove oblike preporuke i veću odgovornost za iskustvo kupnje. Za proizvođače znači bržu inovaciju, učinkovitiju komunikaciju i zahtjevniju borbu za diferencijaciju. Za brend menadžere znači nešto još važnije. Više neće biti dovoljno znati kako napraviti kampanju. Trebat će znati koje obećanje brend može održati, koju vrijednost može opravdati i koju priliku treba odbiti.</p>
+
+        <h2>Deset lekcija iz 2026. godine</h2>
+
+        <h2>1. lekcija: AI povećava produktivnost marketinga. Ali samo strategija povećava vrijednost brenda</h2>
+        <p>Tesco je u travnju 2026. najavio strateško partnerstvo s Adobeom radi primjene umjetne inteligencije u personalizaciji kupovnog iskustva u njihovu loyalty klubu Clubcard koji ima 24 milijuna članova. Dio suradnje usmjeren je na brzo stvaranje velikog broja komunikacijskih materijala koji ostaju usklađeni s identitetom trgovca.</p>
+        <p>Zamislimo da trgovac ima tisuću proizvoda vlastite marke. AI može za svaki pripremiti opis, vizual, promotivnu poruku i personaliziranu ponudu. Impresivno. Ali što ako konkurentski lanac sutra uvede isti sustav?</p>
+        <p>Oba trgovca dobit će više oglasa, brže i jeftinije. Ne nužno i snažnije brendove.</p>
+        <div class="pull">Lekcija: Problem brendova više neće biti nedostatak komunikacijskog sadržaja. Bit će nedostatak razloga zbog kojeg bi kupac trebao izabrati upravo njih.</div>
+
+        <h2>2. lekcija: Brend više ne mora osvojiti samo kupca. Mora postati izbor njegova AI asistenta</h2>
+        <p>Walmart i Google početkom 2026. najavili su nove mogućnosti kupnje uz pomoć AI asistenta Sparky. Sparky funkcionira kao samostalni agent unutar Walmartove aplikacije ali je istovremeno integriran u Google Gemini. Sparky može iz slike pisane ceduljice s popisom namirnica prepoznati popis proizvoda za kupnju i napuniti košaricu ili generirati recepte na temelju vašeg budžeta i automatski dodati sastojke u košaricu, nudeći usput i zdravije alternativne namirnice. Ako učitate sliku mrlje na stolnjaku, Sparky će vam preporučiti adekvatno sredstvo za uklanjanje i ponuditi brzu dostavu, a ako kupujete fizički u trgovini, Sparky vam pomaže pronaći artikl na karti trgovine i može aktivirati bljeskanje digitalne cijene na polici kako biste lakše uočili proizvod.</p>
+        <p>Sad kad korisnici pretražuju proizvode ili planiraju kupovinu unutar Geminija, Sparky u pozadini povlači podatke, analizira namjeru kupca i preporučuje artikle iz Walmartova letka. Nastaje tržište na kojem algoritmi mogu uspoređivati proizvode i pomagati kupcima da sastave košaricu.</p>
+        <p>Zamislimo da kupac zatraži: „Trebam šampon za normalnu do suhu kožu, 500 ml, do deset eura.”</p>
+        <p>AI može izvući sve proizvode prema potrebama, preferencijama i prethodnoj kupnji, koji zadovoljavaju gornji zahtjev. Novi brendovi će sad teže prodrijeti do kupca jer Sparky po automatizmu predlaže ono što kupac dokazano preferira. Ako Sparky procjenjuje dva konkurentska brenda slične kvalitete, prednost će dobiti onaj brend koji je trenutno dostupan na policama najbliže Walmart trgovine za brzu dostavu unutar 30 minuta.</p>
+        <p>Zahvaljujući ovom načinu preporuka, kupci koji koriste Sparkyja imaju u prosjeku 35 % do 40 % veće košarice u odnosu na klasične kupce, što brendovima koji uspiju ući u AI preporuke donosi znatno veće prihode. To ne znači da će algoritam automatski favorizirati Walmartove marke. Ali znači da trgovac dobiva novu moć: može povezati podatke, iskustvo kupnje i preporuke proizvoda u jedinstven sustav.</p>
+        <p>Sada dolazi neugodno pitanje za nacionalne brendove. Što ako vaš brend nije među njima? A algoritam preporuči Walmartovu robnu marku Equate za kupnju šampona. Za proizvođače nastaje nova bitka: hoće li algoritam prepoznati proizvod, razumjeti njegove prednosti i smatrati ga dovoljno relevantnim za preporuku?</p>
+        <div class="pull">Lekcija: Nekada se konkurencija borila za policu u trgovini. Danas se počinje boriti za mjesto u košarici koju sastavlja algoritam.</div>
+
+        <h2>3. lekcija: U svijetu sintetičkog sadržaja autentičnost postaje tržišna vrijednost</h2>
+        <p>Dove je 2026. kampanjom „r/eal reviews” objavio 50 stvarnih Reddit recenzija svoje maske za kosu u oglasima, uključujući i one koje nisu bile savršene. Neki korisnici nisu štedjeli riječi, ostavljajući komentare poput: „kakvo razočaranje”, „užasno smrdi” (uspoređujući miris s hotelskim šamponom kojem je istekao rok trajanja ili s mirisom „starije gospođe”), „kosa mi nakon korištenja izgleda pomalo masno”, uz pritužbe na nepraktično pakiranje u posudici. Kampanja je ostvarila više od milijardu prikaza, a osvojila je tri kanska lava.</p>
+        <p>U vremenu kada AI može proizvesti tisuće uvjerljivih preporuka, Dove je odlučio pokazati stvarne kupce i njihove nefiltrirane komentare. Nije baš uobičajeno da marketing dobrovoljno objavljuje ono što kupcima nije savršeno. Ali upravo je u tome snaga brendinga u budućnosti.</p>
+        <p>Brend koji ima hrabrosti pokazati stvarnost poručuje da vjeruje svojem proizvodu.</p>
+        <div class="pull">Lekcija: Povjerenje ne nastaje zato što brend tvrdi da je kvalitetan. Nastaje kada kupac dobije razlog da mu vjeruje.</div>
+
+        <h2>4. lekcija: Personalizacija bez identiteta samo je industrijska proizvodnja prosječnosti</h2>
+        <p>Target je tijekom 2026. redefinirao ulogu u portfelju triju glavnih prehrambenih robnih marki. Cilj ovog prilagođavanja postojeće arhitekture brendova bio je izravno odgovoriti na promjene u željama potrošača (poput okretanja wellnessu i traženja bolje vrijednosti uslijed inflacije), umjesto uvođenja potpuno novih podbrendova. Good &amp; Gather predstavlja pristupačnu kvalitetu, wellness i zdraviji način života. Favorite Day usmjeren je na male trenutke uživanja („svjesno uživanje”) i posebne prigode. Market Pantry odgovara na potrebu za pouzdanim svakodnevnim proizvodima po najkonkurentnijim cijenama („lider najnižih cijena”).</p>
+        <p>Tri različita brenda. Tri različita razloga za kupnju. To je važnije od količine personaliziranih oglasa na društvenim mrežama.</p>
+        <p>Zamislimo AI koji prepoznaje kupca zainteresiranog za zdraviju prehranu, drugoga koji organizira rođendan i trećega kojem je važan najniži trošak tjedne kupnje. Dobar sustav neće svima ponuditi istu trgovačku marku s tri različita slogana. Ponudit će različite brendove s različitim ulogama.</p>
+        <p>Tu se vidi razlika između segmentacije i arhitekture portfelja.</p>
+        <div class="pull">Lekcija: AI može personalizirati ponudu. Ali samo jasno definirana arhitektura brendova sprječava da brend-portfelj postane nepregledna zbirka proizvoda.</div>
+
+        <h2>5. lekcija: Emocija nije zastarjela. Postaje još važnija</h2>
+        <p>Aldi je odlučio lansiranje svojih Lacura muških parfema koji se prodaju po 4,99 funta pretvoriti u duhovitu parodiju luksuznog oglašavanja parfema. Umjesto egzotične lokacije i nedostižnog modela, za glavnog junaka su stavili Davea, pomalo nespretnog zaposlenika Aldija. Reklama započinje u stilu visokobudžetnih filmskih produkcija — uz dramatičnu atmosferu, snažnu glazbu, intenzivne krupne kadrove i tajanstvenog glavnog aktera koji zamišljeno gleda u daljinu, kao da razmišlja o smislu života. Iluzija visoke mode raspršuje se kada se otkriva da je taj „supermodel” zapravo Dave, radnik u skladištu Aldija. Ispostavlja se da se cijela ta dramatična, slobodoumna sekvenca odvija isključivo u Daveovoj glavi. On zapravo samo sjedi u košari za kupovinu i uživa u pauzi koju si je sam odredio — usred skladišta supermarketa.</p>
+        <p>Aldi je kampanju tempirao na temelju podataka dobivenih istraživanjem, s ciljem da istakne apsurdnost visokih cijena dizajnerskih parfema. Prema podacima Aldija, njihovo istraživanje potrošača pokazalo je da 67 % Britanaca smatra kako jeftiniji mirisi zapravo mirišu bolje od luksuznih originala, dok 32 % njih priznaje da kupuju parfem isključivo na temelju reklame, a da ga pritom nisu ni pomirisali. Zamjenom zamišljenih holivudskih zavodnika „našim Daveom”, Aldi je uspješno prenio poruku da vrhunska kvaliteta ne mora nužno zahtijevati i visoku cijenu.</p>
+        <p>Aldi nije pokušao glumiti luksuzni brend. Iskoristio je luksuzne kodove kako bi se od njih razlikovao. To je važna razlika.</p>
+        <p>AI može proizvesti još jedan oglas za parfem s dramatičnim osvjetljenjem, pustinjom i misterioznim modelom. Ali netko mora imati hrabrosti reći: „Zašto ne bismo umjesto modela stavili našeg Davea?”</p>
+        <div class="pull">Lekcija: Emocionalna diferencijacija ne proizlazi iz veličine marketinškog budžeta. Proizlazi iz razumijevanja vlastitog karaktera.</div>
+
+        <h2>6. lekcija: Brend se ne gradi jednom kampanjom, nego sustavom iskustava</h2>
+        <p>McDonald's je za Svjetsko nogometno prvenstvo 2026. pokrenuo najveću globalnu marketinšku kampanju u svojoj povijesti, koja je obuhvatila više od 110 tržišta i potpuno redefinirala klasični pristup sportskom sponzorstvu prebacivanjem fokusa sa samih stadiona na svakodnevne navijačke rituale za stolom i u aplikaciji.</p>
+        <p>Integrirana platforma pod krilaticom „Svjetsko prvenstvo dolazi u McDonald's”, prikazala je globalne nogometne legende i aktualne zvijezde kao obične goste koji naručuju omiljenu hranu u drive-thru linijama i restoranima, čime je brend približio atmosferu prvenstva široj publici kroz koncept zajedničke navijačke strasti. Veliku ulogu u širenju kampanje imali su digitalni kreatori sadržaja i influenceri, koji su kreirali popratne formate na društvenim mrežama.</p>
+        <p>Iako je ova kampanja generirala golemu vidljivost i angažman diljem svijeta, financijski rezultati za drugo tromjesečje pokazali su da je rast poslovanja podbacio u odnosu na visoka očekivanja i golema ulaganja. Kao izravna posljedica toga, u listopadu je objavljeno da McDonald's nakon 32 godine prekida službeno globalno sponzorstvo Svjetskog nogometnog prvenstva s FIFA-om. Kompanija se odlučila preusmjeriti na novi marketinški model koji se manje oslanja na skupa vanjska partnerstva, a više na razvoj vlastitih brend-platformi.</p>
+        <p>Za proizvođače i trgovce poruka je jednostavna: kampanja može privući pozornost, ali tek konzistentno iskustvo, od oglasa i police do aplikacije i proizvoda, izgrađuje odnos.</p>
+        <p>Brend nije samo ono što o sebi govori. Brend je i ono što kupac doživi kada ga pokušava pronaći, kupiti, koristiti ili reklamirati.</p>
+        <div class="pull">Lekcija: Kampanja ima datum završetka. Brend nema.</div>
+
+        <h2>7. lekcija: Retail media mora dokazati više od klika</h2>
+        <p>Walmart i Vizio u ožujku 2026. predstavili su napredne integracije koje povezuju oglašavanje na pametnim televizorima s podacima o kupnji na Walmartu (Content to Commerce), uključujući suradnju i planirane integracije s velikim oglašivačima poput L'Oréala. Novi televizori s operativnim sustavom Vizio OS uvode u Walmartov privatni brend televizora Onn mogućnost prijave putem postojećeg Walmart korisničkog računa. Time se izravno premošćuje jaz između onoga što korisnici gledaju na ekranu i njihove stvarne online ili kupnje u trgovini. L'Oréalovi proizvodi bit će ugrađeni u vrhunski sadržaj na Vizio OS platformi, pri čemu se lokacije i ciljanje temelje na Walmartovim podacima o kupcima iz prve ruke (first-party data).</p>
+        <p>Proizvođači tako sada mogu točno izmjeriti izravan poslovni utjecaj i povrat ulaganja, budući da sustav povezuje trenutak kada je kupac vidio oglas na TV-u s kasnijim dodavanjem tog artikla u košaricu na Walmartovim stranicama ili kupnjom u fizičkoj trgovini.</p>
+        <p>Odlično. Konačno možemo mjeriti više. Ali postoji zamka. Ako svaki marketinški euro mjerimo samo neposrednom prodajom, počet ćemo ulagati uglavnom u kupce koji su već spremni kupiti. Promocija će poboljšati konverziju. Tko će stvarati buduću potražnju?</p>
+        <div class="pull">Lekcija: Brending i prodajna aktivacija nisu protivnici. Problem nastaje kada kratkoročni rezultat postane jedino mjerilo vrijednosti.</div>
+
+        <h2>8. lekcija: AI ne zamjenjuje brend menadžera. Mijenja kriterije njegove uspješnosti</h2>
+        <p>Keurig Dr Pepper razvio je AI marketinški sustav „Data-Driven Sip”, koji u realnom vremenu povezuje podatke o tržištu, maloprodaji, medijima i ponašanju potrošača s odlukama o proizvodima, ambalaži i komunikaciji.</p>
+        <p>Ako podaci iz maloprodaje i vremenske prognoze pokažu iznenadan porast potražnje za određenim okusom u nekoj regiji, sustav može automatski preusmjeriti distribuciju ili prilagoditi lokalne digitalne oglase. Praćenjem ponašanja potrošača i trendova održivosti na društvenim mrežama, AI može signalizirati potrebu za promjenom dizajna ili veličine pakiranja za specifične demografske skupine. A komunikacija se može mijenjati u hodu — primjerice, televizijski ili digitalni oglasi mogu se automatski prilagođavati ovisno o tome koji narativ trenutno najbolje rezonira s kupcima na temelju analize sentimenta.</p>
+        <p>Prema Adweeku, sustav je u prvih šest mjeseci ostvario dvoznamenkasta poboljšanja marketinške učinkovitosti. Kroz ovaj prilagodljivi pristup vođen pričom (story-led brand building), brend Green Mountain Coffee Roasters pridobio je gotovo 2 milijuna novih kupaca, dok je Snapple ušao u više od 2 milijuna novih kućanstava. Kao dio ove šire AI transformacije, KDP je razvio i specifične AI agente (slične ChatGPT-u) za svaki od svojih brendova. Marketinški timovi ih mogu konzultirati za brze i sofisticirane odgovore o strategiji prodaje i oglašavanja, uz točnost od preko 97 posto.</p>
+        <p>Ali algoritam ne bi smio sam odlučiti što brend želi postati. AI može pokazati gdje postoji prilika. Brend menadžer mora odlučiti zaslužuje li ona ulaganje. AI može predložiti dvadeset novih proizvoda. Dobar brend menadžer možda će lansirati dva. Loš će svih dvadeset proglasiti inovacijskim pipelineom.</p>
+        <div class="pull">Lekcija: Najvrjednija sposobnost marketinga neće biti proizvodnja više prijedloga. Bit će sposobnost odbacivanja pogrešnih.</div>
+
+        <h2>9. lekcija: Tehnološka učinkovitost ne može nadoknaditi gubitak povjerenja</h2>
+        <p>Walmart je u travnju 2026. predstavio velik redizajn svoje vodeće robne marke Great Value. Ovo je prvi cjeloviti redizajn brenda u više od desetljeća i obuhvaća gotovo 10.000 proizvoda u prehrambenim i home kategorijama. Cijeli proces rebrendiranja trajat će između 18 i 24 mjeseca. Prvi proizvodi u novom ruhu koji su stigli na police u svibnju 2026. su slane grickalice, žitarice, krem sir i kiselo vrhnje.</p>
+        <p>Novi dizajn naglašava dosljednost, lakše snalaženje, jasnije oznake proizvoda i prepoznavanje važnih informacija.</p>
+        <p>Naizgled je riječ o ambalaži. Zapravo je riječ o povjerenju. Kupac mora brzo razumjeti što kupuje, usporediti proizvode i pronaći ono što mu treba.</p>
+        <p>U eri AI-ja bit će moguće analizirati i generirati tisuće mogućih dizajna ambalaže. Ali cilj ne smije biti samo povećati vjerojatnost da kupac posegne za proizvodom. Cilj mora biti pomoći mu da donese informiranu odluku.</p>
+        <div class="pull">Lekcija: Povjerenje u brend počinje tamo gdje prestaje potreba za dodatnim objašnjavanjem.</div>
+
+        <h2>10. lekcija: Budućnost pripada brendovima koji znaju što ne smiju promijeniti</h2>
+        <p>Tesco je u lipnju 2026. pokrenuo kampanju „Quality Around the Corner” za Tesco Finest, naglašavajući kvalitetu sastojaka, podrijetlo i stručnost koja se ulaže u kreiranje vrhunskih proizvoda iz linije Tesco Finest.</p>
+        <p>Umjesto da premium liniju promovira isključivo cjenovnim akcijama, Tesco podsjeća kupce zašto ona postoji.</p>
+        <p>Finest ne bi trebao biti samo skuplja verzija osnovnog Tesco proizvoda. Mora predstavljati drukčije iskustvo, kvalitetu i očekivanje. Prodaja premium asortimana porasla je za fantastičnih 29 %, a potaknuta uspjehom kampanje i potražnjom, tvrtka je u prvoj polovici 2026. godine na police plasirala više od 350 novih i poboljšanih proizvoda pod oznakom Finest, s posebnim naglaskom na rebrendiranje premium pekarskih proizvoda, roštilj (BBQ) te delikatesne ribe.</p>
+        <p>AI može izračunati da će se određeni premium proizvod brže prodati uz agresivan popust. Može preporučiti jeftiniji sastojak ili ambalažu koja više nalikuje konkurentskom hitu. Ali ako takve odluke postupno uklone sve ono zbog čega je brend bio premium, što ostaje?</p>
+        <p>Proizvod s višom cijenom i slabijim razlogom za njezino opravdanje.</p>
+        <div class="pull">Lekcija: Brend menadžer mora definirati koji dio brendinga algoritam smije optimizirati, a što nikada ne smije žrtvovati.</div>
+
+        <h2>Deset pravila za branding u eri AI-ja</h2>
+
+        <h2>Pravilo 1.: Ne natječite se s algoritmom u proizvodnji sadržaja za svoj brend. Natječite se s konkurencijom u proizvodnji značenja brenda</h2>
+        <p>Ako je jedina prednost vašeg marketinga brzina, AI vas je već pobijedio. Ako je prednost jasna i relevantna ideja brenda, AI vam može pomoći da je provedete bolje.</p>
+
+        <h2>Pravilo 2.: Gradite brend koji razumiju i ljudi i algoritmi</h2>
+        <p>Uredite podatke o proizvodima, jasno definirajte prednosti i osigurajte vjerodostojne dokaze. Brend koji AI ne može razumjeti riskira da ga kupac više nikada neće ni razmatrati.</p>
+
+        <h2>Pravilo 3.: Ne proizvodite povjerenje u brend. Zaslužite ga</h2>
+        <p>Recenzije, iskustva, transparentnost i dokazana učinkovitost vrijede više od stotinu generiranih superlativa. Ako proizvod ne može podnijeti stvarnu recenziju, problem nije u recenziji.</p>
+
+        <h2>Pravilo 4.: Personalizirajte poruku, ali nikada ne rasprodajte identitet brenda</h2>
+        <p>Mijenjajte format, argument i kontekst. Ne mijenjajte temeljno obećanje prema tome što algoritam procijeni da kupac danas želi čuti. Brend koji svima želi biti sve obično nikome ne znači dovoljno.</p>
+
+        <h2>Pravilo 5.: Prodajte korist koju kupac može dokazati i vrijednost koju može osjetiti</h2>
+        <p>AI može objasniti funkcionalne razlike. Vaš posao je odlučiti koju ljudsku potrebu brend želi zadovoljiti bolje od konkurencije. Kupac ne živi u tablici karakteristika proizvoda.</p>
+
+        <h2>Pravilo 6.: Prestanite upravljati samo kampanjama. Počnite upravljati iskustvima</h2>
+        <p>Povežite marketing, prodaju, distribuciju, korisničku podršku i razvoj proizvoda. Ne može kampanja obećavati premium iskustvo ako ga kupac na polici, blagajni ili nakon kupnje ne može pronaći.</p>
+
+        <h2>Pravilo 7.: Ne dopustite da ROI postane jedina definicija vrijednosti brenda</h2>
+        <p>Mjerite prodaju, ali i penetraciju, ponovljenu kupnju, prepoznatljivost, cjenovnu premiju i dugoročnu snagu brenda. Algoritam koji optimizira samo današnji promet može vrlo učinkovito potrošiti sutrašnju profitabilnost.</p>
+
+        <h2>Pravilo 8.: Koristite AI za više mogućnosti, a vlastiti kriterij za manje, bolje odluke</h2>
+        <p>AI neka analizira, simulira, predlaže i testira. Brend menadžer mora odlučivati. Ako je svaka AI-generirana ideja jednako dobra, problem nije u tehnologiji. Problem je u tome što nemate strategiju.</p>
+
+        <h2>Pravilo 9.: Ne koristite tehnologiju samo zato što možete. Koristite je kada time stvarate vrijednost</h2>
+        <p>Definirajte granice personalizacije, dopuštene podatke, pravila korištenja generiranog sadržaja i ljudsku odgovornost. Tehnološki impresivna odluka može biti marketinški pogrešna.</p>
+
+        <h2>Pravilo 10.: Definirajte što se u vašem brendu smije mijenjati, a što nikada ne smije</h2>
+        <p>Proizvodi će se razvijati, kanali mijenjati, kampanje prilagođavati, a algoritmi postajati inteligentniji. Ali pozicioniranje, karakter i temeljno obećanje ne smiju biti rezultat svakog novog prompta.</p>
+
+        <h2>AI ima odgovore. Ima li vaš brend karakter?</h2>
+        <p>Na kraju, ostaje jedno neugodno pitanje.</p>
+        <p class="q">Znate li uopće kakav brend želite izgraditi?</p>
+        <p class="q">Jer ako ne znate, AI će vam pomoći da još brže napravite pogrešan.</p>
+        <p>AI može proizvesti tisuću razloga za kupnju. Ali samo dobar branding može stvoriti jedan razlog zbog kojeg će se kupac vratiti. Algoritam će ubrzati vaš marketing. Može optimizirati kampanju. Možda čak i predložiti sljedeći proizvod.</p>
+        <p>Ali ne može umjesto nas odlučiti kakav brend zaslužuje postojati.</p>
+        <p>I zato, prije nego što svojem AI asistentu napišete sljedeći prompt, pokušajte odgovoriti na jedno pitanje:</p>
+        <p class="q">Da sutra svi vaši konkurenti dobiju isti AI kao vi, po čemu biste i dalje bili bolji? Ako nemate odgovor, nemate AI problem. Imate problem s brendom.</p>
+      </div>
+
+      <!-- EN -->
+      <div class="lang-en">
+        <p>Can artificial intelligence make better fried chicken than KFC?</p>
+        <p>Last year KFC ran a campaign called "KFC vs. AI." They pulled a thousand viral fried-chicken recipes off the internet, fed them into an AI model, and tasked it with generating the ultimate recipe to go up against its own 85-year-old original. In a live blind taste test in Toronto, 88 percent of participants chose KFC, proving that digital algorithms can't replicate human taste, or the secret blend of herbs and spices. The campaign generated massive digital brand appeal: perceived quality of KFC rose by 360 percent, brand affinity by 112 percent, and the likelihood that customers would recommend KFC to others by 158 percent.</p>
+        <p>Interesting. KFC didn't use AI to prove how smart the technology is. It used AI to show why its own brand is worth something.</p>
+        <p>And that's exactly where the biggest paradox of branding in 2026 begins. It has never been easier to produce a tagline, a visual, packaging, a campaign, or an entire brand identity. And it has never been more important to have something the competition can't simply copy.</p>
+        <p>Today it's clear that artificial intelligence isn't just changing how we do branding. It's changing how customers discover, compare and choose products.</p>
+        <p>For retailers, that means a smarter shelf, new forms of recommendation, and greater responsibility for the shopping experience. For manufacturers, it means faster innovation, more effective communication, and a tougher fight for differentiation. For brand managers, it means something even more important. Knowing how to build a campaign will no longer be enough. They'll need to know which promise their brand can keep, which value it can justify, and which opportunity it should turn down.</p>
+
+        <h2>Ten lessons from 2026</h2>
+
+        <h2>Lesson 1: AI increases marketing productivity. But only strategy increases brand value</h2>
+        <p>In April 2026, Tesco announced a strategic partnership with Adobe to apply artificial intelligence to personalising the shopping experience within its Clubcard loyalty programme, which has 24 million members. Part of the collaboration is aimed at rapidly producing large volumes of communication materials that stay consistent with the retailer's identity.</p>
+        <p>Imagine a retailer with a thousand private-label products. AI can prepare a description, a visual, a promotional message and a personalised offer for every single one. Impressive. But what if a competing chain rolls out the same system tomorrow?</p>
+        <p>Both retailers will end up with more ads, faster and cheaper. Not necessarily stronger brands.</p>
+        <div class="pull">Lesson: Brands' problem will no longer be a shortage of communication content. It will be a shortage of reasons for the customer to choose them specifically.</div>
+
+        <h2>Lesson 2: A brand no longer just has to win over the customer. It has to become the choice of their AI assistant</h2>
+        <p>In early 2026, Walmart and Google announced new shopping capabilities powered by the Sparky AI assistant. Sparky works as a standalone agent inside the Walmart app, while also being integrated into Google Gemini. From a photo of a handwritten grocery list, Sparky can recognise the items and fill the cart, or generate recipes based on your budget and automatically add the ingredients to the cart, offering healthier alternative products along the way. If you upload a photo of a stain on your tablecloth, Sparky will recommend an appropriate stain remover and offer fast delivery, and if you're shopping in a physical store, Sparky helps you find the item on the store map and can make the digital shelf price flash so you can spot the product more easily.</p>
+        <p>Now, when users search for products or plan a shopping trip inside Gemini, Sparky pulls data in the background, analyses the customer's intent, and recommends items from Walmart's own flyer. A marketplace is emerging in which algorithms compare products and help customers build their basket.</p>
+        <p>Imagine a customer asking: "I need a shampoo for normal to dry hair, 500 ml, under ten euros."</p>
+        <p>AI can pull every product that meets that request, based on needs, preferences and past purchases. New brands will now find it harder to reach the customer, because Sparky automatically suggests whatever the customer has proven they prefer. If Sparky is weighing up two competing brands of similar quality, the advantage goes to whichever one is currently on the shelf at the nearest Walmart store for fast delivery within 30 minutes.</p>
+        <p>Thanks to this style of recommendation, customers who use Sparky have baskets that are, on average, 35% to 40% larger than those of traditional shoppers, which brings significantly higher revenue to brands that manage to get into the AI recommendations. That doesn't mean the algorithm will automatically favour Walmart's own brands. But it does mean the retailer gains a new kind of power: the ability to fuse data, shopping experience and product recommendations into a single system.</p>
+        <p>Now comes the uncomfortable question for national brands. What if your brand isn't among them? What if the algorithm recommends Walmart's own Equate brand for the shampoo purchase instead? For manufacturers, a new battle emerges: will the algorithm recognise the product, understand its advantages, and consider it relevant enough to recommend?</p>
+        <div class="pull">Lesson: Competition used to be fought over shelf space in the store. Today it's starting to be fought over a spot in the basket an algorithm is assembling.</div>
+
+        <h2>Lesson 3: In a world of synthetic content, authenticity becomes a market value</h2>
+        <p>In 2026, Dove's "r/eal reviews" campaign put 50 genuine Reddit reviews of its hair mask into actual ads, including the ones that weren't exactly glowing. Some users didn't mince words, leaving comments like "what a letdown," "smells awful" (comparing it to an expired hotel shampoo or to "an older lady's perfume"), "my hair looks a bit greasy after using it," plus complaints about the impractical tub packaging. The campaign racked up more than a billion impressions and won three Cannes Lions.</p>
+        <p>At a time when AI can produce thousands of convincing-sounding endorsements, Dove chose to show real customers and their unfiltered comments. It's not exactly standard practice for marketing to voluntarily publish what customers found less than perfect. But that is precisely where the power of branding lies going forward.</p>
+        <p>A brand with the courage to show reality is telling you it trusts its own product.</p>
+        <div class="pull">Lesson: Trust isn't created because a brand claims to be good. It's created when the customer gets a reason to believe it.</div>
+
+        <h2>Lesson 4: Personalisation without identity is just the industrial mass-production of averageness</h2>
+        <p>During 2026, Target redefined the role of three of its major food private-label brands within its portfolio. The goal of this reworking of the existing brand architecture was to respond directly to shifts in what shoppers want (like a turn toward wellness and a search for better value amid inflation), rather than launching entirely new sub-brands. Good &amp; Gather represents affordable quality, wellness and a healthier lifestyle. Favorite Day is built around small moments of indulgence ("mindful indulgence") and special occasions. Market Pantry answers the need for reliable everyday products at the most competitive prices (the "everyday low-price leader").</p>
+        <p>Three different brands. Three different reasons to buy. That matters more than the sheer volume of personalised ads on social media.</p>
+        <p>Imagine an AI that spots a customer interested in healthier eating, another one planning a birthday party, and a third one for whom the lowest weekly grocery bill matters most. A good system won't offer all three the same store brand with three different taglines. It will offer different brands with different roles.</p>
+        <p>That's where the difference between segmentation and portfolio architecture becomes visible.</p>
+        <div class="pull">Lesson: AI can personalise the offer. But only a clearly defined brand architecture keeps a brand portfolio from turning into an unmanageable pile of products.</div>
+
+        <h2>Lesson 5: Emotion isn't obsolete. It's becoming even more important</h2>
+        <p>Aldi decided to turn the launch of its Lacura men's fragrance, selling at £4.99, into a witty parody of luxury perfume advertising. Instead of an exotic location and an unattainable model, they cast Dave, a somewhat clumsy Aldi employee, as the leading man. The ad opens in the style of a big-budget film production — dramatic atmosphere, sweeping score, intense close-ups, and a mysterious lead staring thoughtfully into the distance as if pondering the meaning of life. The illusion of high fashion dissolves once it's revealed that this "supermodel" is actually Dave, a warehouse worker at Aldi. It turns out the whole dramatic, free-spirited sequence is happening entirely inside Dave's head. In reality, he's just sitting in a shopping trolley, enjoying a break he gave himself in the middle of the supermarket warehouse.</p>
+        <p>Aldi timed the campaign off research data, aiming to highlight the absurdity of designer perfume's high prices. According to Aldi's own figures, their consumer research found that 67% of Britons think cheaper fragrances actually smell better than the luxury originals, while 32% admit to buying a perfume purely on the strength of its advert, without ever having smelled it. By swapping imaginary Hollywood seducers for "our Dave," Aldi successfully got across the message that top quality doesn't necessarily require a high price tag.</p>
+        <p>Aldi didn't try to play at being a luxury brand. It used luxury's own codes to set itself apart from them. That's an important distinction.</p>
+        <p>AI can produce yet another perfume ad with dramatic lighting, a desert, and a mysterious model. But someone has to have the courage to say: "Why don't we put our Dave in there instead of the model?"</p>
+        <div class="pull">Lesson: Emotional differentiation doesn't come from the size of the marketing budget. It comes from understanding your own character.</div>
+
+        <h2>Lesson 6: A brand isn't built with one campaign, but with a system of experiences</h2>
+        <p>For the 2026 World Cup, McDonald's launched the biggest global marketing campaign in its history, spanning more than 110 markets and completely redefining the classic approach to sports sponsorship by shifting the focus from the stadiums themselves to everyday fan rituals at the table and in the app.</p>
+        <p>The integrated platform, built around the line "The World Cup Comes to McDonald's," showed global football legends and current stars as ordinary customers ordering their favourite food in the drive-thru line and in-restaurant, bringing the atmosphere of the tournament closer to a wider audience through the idea of shared fan passion. Digital content creators and influencers played a major role in spreading the campaign, building companion formats for social media.</p>
+        <p>Although the campaign generated huge visibility and engagement worldwide, second-quarter financial results showed that business growth fell short of the high expectations and the massive investment behind it. As a direct consequence, it was announced in October that, after 32 years, McDonald's was ending its official global World Cup sponsorship with FIFA. The company decided to shift to a new marketing model, relying less on expensive outside partnerships and more on building its own brand platforms.</p>
+        <p>For manufacturers and retailers, the message is simple: a campaign can grab attention, but only a consistent experience — from the ad and the shelf to the app and the product itself — builds a relationship.</p>
+        <p>A brand isn't just what it says about itself. A brand is also what the customer experiences when they try to find it, buy it, use it, or complain about it.</p>
+        <div class="pull">Lesson: A campaign has an end date. A brand doesn't.</div>
+
+        <h2>Lesson 7: Retail media has to prove more than just clicks</h2>
+        <p>In March 2026, Walmart and Vizio unveiled advanced integrations linking smart-TV advertising directly to Walmart purchase data (Content to Commerce), including a partnership and planned integrations with major advertisers such as L'Oréal. New TVs running Vizio OS let Walmart's own Onn TV brand be logged into with an existing Walmart account. That directly closes the gap between what people watch on screen and what they actually buy, whether online or in store. L'Oréal products will be embedded in premium content on the Vizio OS platform, with placement and targeting based on Walmart's own first-party customer data.</p>
+        <p>Manufacturers can now precisely measure the direct business impact and return on investment, since the system links the moment a customer saw the ad on TV to that item later being added to a Walmart.com basket, or bought in a physical store.</p>
+        <p>Great. We can finally measure more. But there's a catch. If every marketing euro is judged solely by immediate sales, we'll end up investing mostly in customers who were already ready to buy. Promotion will improve conversion. Who's going to create future demand?</p>
+        <div class="pull">Lesson: Branding and sales activation aren't opponents. The problem starts when short-term results become the only measure of value.</div>
+
+        <h2>Lesson 8: AI doesn't replace the brand manager. It changes the criteria for their success</h2>
+        <p>Keurig Dr Pepper has built an AI marketing system called "Data-Driven Sip," which links market, retail, media and consumer-behaviour data in real time to decisions on products, packaging and communication.</p>
+        <p>If retail data and the weather forecast show a sudden spike in demand for a particular flavour in a region, the system can automatically redirect distribution or adjust local digital ads. By tracking consumer behaviour and sustainability trends on social media, AI can flag the need to change packaging design or size for specific demographic groups. And communication can be adjusted on the fly — for instance, TV or digital ads can automatically adapt to whichever narrative is currently resonating best with customers, based on sentiment analysis.</p>
+        <p>According to Adweek, the system delivered double-digit improvements in marketing effectiveness in its first six months. Through this adaptive, story-led approach to brand building, Green Mountain Coffee Roasters picked up nearly 2 million new customers, while Snapple entered more than 2 million new households. As part of this broader AI transformation, KDP also built specific AI agents (similar to ChatGPT) for each of its brands. Marketing teams can consult them for fast, sophisticated answers on sales and advertising strategy, with better than 97 percent accuracy.</p>
+        <p>But the algorithm shouldn't be the one deciding, on its own, what the brand wants to become. AI can show where an opportunity exists. The brand manager has to decide whether it deserves the investment. AI can suggest twenty new products. A good brand manager might launch two of them. A bad one will declare all twenty an innovation pipeline.</p>
+        <div class="pull">Lesson: The most valuable skill in marketing won't be producing more proposals. It will be the ability to reject the wrong ones.</div>
+
+        <h2>Lesson 9: Technological efficiency can't make up for a loss of trust</h2>
+        <p>In April 2026, Walmart unveiled a major redesign of its flagship Great Value brand. This is the first full brand redesign in more than a decade, and it spans nearly 10,000 products across food and home categories. The whole rebranding process will take between 18 and 24 months. The first products in the new look, which hit shelves in May 2026, were salty snacks, cereal, cream cheese and sour cream.</p>
+        <p>The new design emphasises consistency, easier navigation, clearer product labelling, and making important information easy to spot.</p>
+        <p>On the surface, it's about packaging. In reality, it's about trust. The customer needs to quickly understand what they're buying, compare products, and find what they need.</p>
+        <p>In the AI era, it will be possible to analyse and generate thousands of possible packaging designs. But the goal can't just be increasing the odds that the customer reaches for the product. The goal has to be helping them make an informed decision.</p>
+        <div class="pull">Lesson: Trust in a brand begins exactly where the need for further explanation ends.</div>
+
+        <h2>Lesson 10: The future belongs to brands that know what they must never change</h2>
+        <p>In June 2026, Tesco launched the "Quality Around the Corner" campaign for Tesco Finest, highlighting ingredient quality, provenance, and the expertise invested in creating the premium products in the Tesco Finest line.</p>
+        <p>Instead of promoting its premium line purely through price deals, Tesco is reminding customers why it exists in the first place.</p>
+        <p>Finest shouldn't just be a pricier version of a standard Tesco product. It has to represent a different experience, a different quality, a different expectation. Sales of the premium range grew by a remarkable 29%, and, driven by the campaign's success and demand, in the first half of 2026 the company put more than 350 new and improved products on the shelves under the Finest label, with particular emphasis on rebranding premium bakery items, BBQ, and delicatessen fish.</p>
+        <p>AI can calculate that a certain premium product will sell faster with an aggressive discount. It can recommend a cheaper ingredient, or packaging that looks more like a competitor's hit product. But if those decisions gradually strip away everything that made the brand premium in the first place, what's left?</p>
+        <p>A product with a higher price and a weaker reason to justify it.</p>
+        <div class="pull">Lesson: The brand manager has to define which part of the branding the algorithm is allowed to optimise, and what it must never be allowed to sacrifice.</div>
+
+        <h2>Ten rules for branding in the age of AI</h2>
+
+        <h2>Rule 1: Don't compete with the algorithm on producing content for your brand. Compete with your competitors on producing meaning for your brand</h2>
+        <p>If speed is the only advantage your marketing has, AI has already beaten you. If the advantage is a clear, relevant brand idea, AI can help you execute it better.</p>
+
+        <h2>Rule 2: Build a brand that both people and algorithms can understand</h2>
+        <p>Clean up your product data, clearly define the benefits, and back them with credible evidence. A brand that AI can't understand risks never even being considered by the customer again.</p>
+
+        <h2>Rule 3: Don't manufacture trust in your brand. Earn it</h2>
+        <p>Reviews, experiences, transparency and proven effectiveness are worth more than a hundred generated superlatives. If a product can't survive a real review, the review isn't the problem.</p>
+
+        <h2>Rule 4: Personalise the message, but never sell off the brand's identity</h2>
+        <p>Change the format, the argument, the context. Don't change the core promise based on whatever the algorithm decides the customer wants to hear today. A brand that tries to be everything to everyone usually doesn't mean enough to anyone.</p>
+
+        <h2>Rule 5: Sell a benefit the customer can prove, and a value they can feel</h2>
+        <p>AI can explain functional differences. Your job is to decide which human need your brand wants to satisfy better than the competition. The customer doesn't live inside a spec sheet.</p>
+
+        <h2>Rule 6: Stop managing only campaigns. Start managing experiences</h2>
+        <p>Connect marketing, sales, distribution, customer support and product development. A campaign can't promise a premium experience if the customer can't find it on the shelf, at the till, or after they've bought the product.</p>
+
+        <h2>Rule 7: Don't let ROI become the only definition of brand value</h2>
+        <p>Measure sales, but also penetration, repeat purchase, recognition, price premium and long-term brand strength. An algorithm that optimises only for today's turnover can very efficiently spend away tomorrow's profitability.</p>
+
+        <h2>Rule 8: Use AI for more options, and your own judgment for fewer, better decisions</h2>
+        <p>Let AI analyse, simulate, propose and test. The brand manager has to decide. If every AI-generated idea seems equally good, the problem isn't the technology. The problem is that you don't have a strategy.</p>
+
+        <h2>Rule 9: Don't use technology just because you can. Use it when doing so creates value</h2>
+        <p>Define the limits of personalisation, which data is allowed, the rules for using generated content, and where human accountability sits. A technologically impressive decision can still be a marketing mistake.</p>
+
+        <h2>Rule 10: Define what's allowed to change in your brand, and what never is</h2>
+        <p>Products will evolve, channels will change, campaigns will be adapted, and algorithms will keep getting smarter. But positioning, character and the core promise must never be the output of whatever the latest prompt happens to produce.</p>
+
+        <h2>AI has the answers. Does your brand have character?</h2>
+        <p>In the end, one uncomfortable question remains.</p>
+        <p class="q">Do you even know what kind of brand you want to build?</p>
+        <p class="q">Because if you don't, AI will help you build the wrong one even faster.</p>
+        <p>AI can produce a thousand reasons to buy. But only good branding can create the one reason a customer comes back. The algorithm will speed up your marketing. It can optimise the campaign. It might even suggest the next product.</p>
+        <p>But it can't decide, in our place, what kind of brand deserves to exist.</p>
+        <p>So before you write your next prompt to your AI assistant, try answering one question:</p>
+        <p class="q">If every one of your competitors woke up tomorrow with the exact same AI you have, what would still make you better? If you don't have an answer, you don't have an AI problem. You have a brand problem.</p>
+      </div>
+
+      <div class="article-share">
+        <span class="lbl lang-hr">Izvorno objavljeno u</span><span class="lbl lang-en">Originally published in</span>
+        <a href="https://lnkd.in/dSWKkB7u" target="_blank" rel="noopener" class="lang-hr">stručnom časopisu Suvremena trgovina (6/2026) →</a>
+        <a href="https://lnkd.in/dSWKkB7u" target="_blank" rel="noopener" class="lang-en">the trade journal Suvremena trgovina (issue 6/2026) →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer id="kontakt">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="brand-logo-img" src="logo.png" width="1285" height="324" alt="Brandheadteacher">
+        <p style="color:var(--ink-soft); font-size:14px; max-width:36ch; margin-top:16px;" class="lang-hr">Blog o svijetu reklame i marketing consulting za brendove koji ne žele biti dekoracija.</p>
+        <p style="color:var(--ink-soft); font-size:14px; max-width:36ch; margin-top:16px;" class="lang-en">A blog about the world of advertising, and marketing consulting for brands that don't want to be decoration.</p>
+        <p style="margin-top:16px; font-size:14px;"><a href="mailto:brand@brandheadteacher.com">brand@brandheadteacher.com</a> · <a href="https://www.linkedin.com/in/brandheadteacher/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h4 class="lang-hr">Navigacija</h4><h4 class="lang-en">Navigation</h4>
+        <ul class="foot-links">
+          <li><a href="index.html#blog" class="lang-hr">Svijet reklame — blog</a><a href="index.html#blog" class="lang-en">Svijet Reklame — blog</a></li>
+          <li><a href="index.html#arhiva" class="lang-hr">Arhiva blogova</a><a href="index.html#arhiva" class="lang-en">Blog archive</a></li>
+          <li><a href="index.html#usluge" class="lang-hr">Usluge</a><a href="index.html#usluge" class="lang-en">Services</a></li>
+          <li><a href="index.html#suradnja" class="lang-hr">Suradnja</a><a href="index.html#suradnja" class="lang-en">Work With Me</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="lang-hr">Favoriti struke</h4><h4 class="lang-en">Industry favorites</h4>
+        <ul class="foot-links">
+          <li><a href="#">Campaign</a></li>
+          <li><a href="#">Adweek</a></li>
+          <li><a href="#">Creative Review</a></li>
+          <li><a href="#">The Drum</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-social">
+      <a href="https://www.linkedin.com/in/brandheadteacher/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM7.12 20.45H3.56V9h3.56v11.45zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12z"/></svg></a>
+      <a href="https://x.com/brandheadteach" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 3H21l-6.3 7.2L21.7 21h-5.4l-4.2-5.5L7 21H3.9l6.9-7.8L3.6 3h5.5l3.8 5.1L18.3 3z"/></svg></a>
+      <a href="https://www.facebook.com/Brandheadteacher/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3H13.5V8.3c0-.9.3-1.5 1.6-1.5h1.7V4.2C16.5 4.1 15.3 4 14 4c-2.6 0-4.4 1.6-4.4 4.5v2h-2.6v3h2.6V21h3.9z"/></svg></a>
+      <a href="https://www.youtube.com/channel/UCnXsDQALeyIfeEevKOP-S5Q" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.6s-.2-1.5-.8-2.2c-.8-.8-1.6-.8-2-.9C16.3 5.2 12 5.2 12 5.2s-4.3 0-7.2.3c-.4 0-1.2.1-2 .9-.6.7-.8 2.2-.8 2.2S1.8 10.4 1.8 12.2v1.6c0 1.8.2 3.6.2 3.6s.2 1.5.8 2.2c.8.8 1.8.8 2.3.9 1.6.2 7 .3 7 .3s4.3 0 7.2-.3c.4 0 1.2-.1 2-.9.6-.7.8-2.2.8-2.2s.2-1.8.2-3.6v-1.6c0-1.8-.2-3.6-.2-3.6zM9.9 15.3V9.1l5.4 3.1-5.4 3.1z"/></svg></a>
+      <a href="https://www.tiktok.com/@brandheadteacher" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3h2.6c.2 1.5 1.1 2.9 2.4 3.7.9.6 2 .9 3.1.9v2.7c-1.6 0-3.1-.5-4.4-1.3v6.6c0 3.3-2.7 6-6 6-1.3 0-2.6-.4-3.6-1.2A6 6 0 0 1 6 15.9a6 6 0 0 1 6.5-6v2.8a3.2 3.2 0 0 0-2.9 3.2 3.2 3.2 0 0 0 3.2 3.2 3.2 3.2 0 0 0 3.2-3.2V3z"/></svg></a>
+      <a href="https://www.pinterest.com/brandheadteacher/" target="_blank" rel="noopener" aria-label="Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.6 7.85 6.27 9.36-.09-.78-.17-1.98.04-2.84.19-.77 1.23-5.14 1.23-5.14s-.31-.63-.31-1.55c0-1.45.84-2.53 1.89-2.53.89 0 1.32.67 1.32 1.47 0 .89-.57 2.23-.86 3.47-.25 1.04.52 1.89 1.54 1.89 1.85 0 3.1-2.38 3.1-5.19 0-2.14-1.44-3.74-4.06-3.74-2.96 0-4.81 2.21-4.81 4.68 0 .86.25 1.46.64 1.93.1.12.11.23.08.35-.09.37-.28 1.14-.32 1.3-.05.2-.17.25-.39.15-1.39-.57-2.04-2.08-2.04-3.79 0-2.82 2.38-6.2 7.1-6.2 3.79 0 6.29 2.74 6.29 5.69 0 3.89-2.17 6.8-5.37 6.8-1.08 0-2.09-.59-2.44-1.25 0 0-.58 2.32-.7 2.77-.21.8-.62 1.6-1 2.22.86.26 1.77.4 2.72.4 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg></a>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> Brandheadteacher &amp; Brandactivist</span>
+      <nav class="foot-legal" aria-label="Legal">
+        <a href="cookie-policy.html" class="lang-hr">Postavke kolačića</a><a href="cookie-policy.html" class="lang-en">Cookie Preferences</a>
+        <a href="privacy-policy.html" class="lang-hr">Pravila privatnosti</a><a href="privacy-policy.html" class="lang-en">Privacy Notice</a>
+        <a href="terms-of-service.html" class="lang-hr">Uvjeti korištenja</a><a href="terms-of-service.html" class="lang-en">Terms of Service</a>
+        <a href="index.html#kontakt" class="lang-hr">Kontakt</a><a href="index.html#kontakt" class="lang-en">Contact</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+var CURRENT_LANG = 'hr';
+try{
+  var saved = localStorage.getItem('bht-lang');
+  if(saved === 'hr' || saved === 'en') CURRENT_LANG = saved;
+}catch(e){}
+
+function applyLang(lang){
+  CURRENT_LANG = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.setAttribute('data-lang', lang);
+  document.querySelectorAll('#langSwitch button').forEach(function(b){
+    b.setAttribute('aria-current', b.dataset.lang === lang ? 'true' : 'false');
+  });
+  try{ localStorage.setItem('bht-lang', lang); }catch(e){}
+}
+
+document.querySelectorAll('#langSwitch button').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    if(btn.dataset.lang !== CURRENT_LANG) applyLang(btn.dataset.lang);
+  });
+});
+
+// ============ MOBILE NAV ============
+var burgerBtn = document.querySelector('.burger');
+var mobileNav = document.getElementById('mobileNav');
+function setMobileNav(open){
+  mobileNav.classList.toggle('open', open);
+  burgerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+burgerBtn.addEventListener('click', function(){
+  setMobileNav(!mobileNav.classList.contains('open'));
+});
+mobileNav.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click', function(){ setMobileNav(false); });
+});
+
+applyLang(CURRENT_LANG);
+</script>
+</body>
+</html>

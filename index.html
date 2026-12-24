@@ -431,6 +431,7 @@ section{ padding:76px 0; }
 .post p{ color:var(--ink-soft); font-size:14px; margin:0; flex:1; }
 .post a.readmore{ font-family:var(--mono); font-size:12px; letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; color:var(--red); }
 .post a.readmore:hover{ text-decoration:underline; }
+.post-links{ display:flex; flex-wrap:wrap; gap:6px 16px; }
 
 /* ============ ARHIVA ============ */
 .archive-year{ margin-bottom:30px; }
@@ -736,19 +737,28 @@ footer h4{ font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-
           <div class="meta"><span class="featured" data-i18n="post1_featured">● Izdvojeno</span><span data-i18n="post1_date">Rujan 2026</span></div>
           <h3 data-i18n="post1_h3">AI može pisati kao ja. Ali ne može odlučiti što je moje</h3>
           <p data-i18n="post1_p">AI može napisati rečenicu. Potpis ispod nje još uvijek morate staviti sami.</p>
-          <a class="readmore" href="post-ai-moze-pisati.html" data-i18n="readmore">Pročitaj više →</a>
+          <div class="post-links">
+            <a class="readmore" href="post-ai-moze-pisati.html" data-i18n="readmore">Pročitaj više →</a>
+            <a class="readmore" href="https://www.linkedin.com/pulse/ai-mo%C5%BEe-pisati-kao-ja-ali-ne-odlu%C4%8Diti-%C5%A1to-je-moje-branimir-zoraja-57cke" target="_blank" rel="noopener" data-i18n="linkedin_readmore">Čitaj na LinkedInu →</a>
+          </div>
         </article>
         <article class="post">
           <div class="meta"><span data-i18n="post2_date">Rujan 2026</span><span>8 min</span></div>
           <h3 data-i18n="post2_h3">AI nema karakter. Brend bi ga morao imati. Tko će mu objasniti razliku?</h3>
           <p data-i18n="post2_p">AI će znati sve o vašem brendu. Osim što je za njega dobro.</p>
-          <a class="readmore" href="post-ai-nema-karakter.html" data-i18n="readmore">Pročitaj više →</a>
+          <div class="post-links">
+            <a class="readmore" href="post-ai-nema-karakter.html" data-i18n="readmore">Pročitaj više →</a>
+            <a class="readmore" href="https://www.linkedin.com/pulse/ai-nema-karakter-brend-bi-ga-morao-imati-tko-%C4%87e-mu-objasniti-zoraja-4znce" target="_blank" rel="noopener" data-i18n="linkedin_readmore">Čitaj na LinkedInu →</a>
+          </div>
         </article>
         <article class="post">
           <div class="meta"><span data-i18n="post3_date">Rujan 2026</span><span>8 min</span></div>
           <h3 data-i18n="post3_h3">AI zna tko izgleda kao brend menadžer. Ne zna tko će znati voditi brend</h3>
           <p data-i18n="post3_p">AI može pronaći kandidata koji odgovara oglasu. Ne može pronaći brend menadžera koji odgovara brendu.</p>
-          <a class="readmore" href="post-ai-zna-tko-izgleda.html" data-i18n="readmore">Pročitaj više →</a>
+          <div class="post-links">
+            <a class="readmore" href="post-ai-zna-tko-izgleda.html" data-i18n="readmore">Pročitaj više →</a>
+            <a class="readmore" href="https://www.linkedin.com/pulse/ai-zna-tko-izgleda-kao-brend-menad%C5%BEer-ne-%C4%87e-znati-voditi-zoraja-fdv6e" target="_blank" rel="noopener" data-i18n="linkedin_readmore">Čitaj na LinkedInu →</a>
+          </div>
         </article>
       </div>
       <div style="text-align:center; margin-top:40px;">
@@ -1015,7 +1025,7 @@ var I18N = {
     archive_2026_3:'AI ima odgovore. Ima li brend menadžer kriterij?',
     archive_2026_1:'Što može AI, a ne može brend menadžer — i obratno?',
     archive_2026_2:'Umjetna inteligencija neće zamijeniti marketing. Prosječan marketing hoće',
-    readmore:'Pročitaj više →', blog_all_btn:'Svi članci →',
+    readmore:'Pročitaj više →', blog_all_btn:'Svi članci →', linkedin_readmore:'Čitaj na LinkedInu →',
     arhiva_eyebrow:'Arhiva', arhiva_h2:'Arhiva blogova',
     arhiva_desc:'Stariji zapisi iz Svijeta reklame, po godinama — za one koji vole čitati ispočetka.',
     archive_all_btn:'Pregledaj cijelu arhivu →',
@@ -1106,7 +1116,7 @@ var I18N = {
     archive_2026_3:'AI Has Answers. Does the Brand Manager Have Criteria?',
     archive_2026_1:'What AI Can Do That a Brand Manager Can\'t — and Vice Versa',
     archive_2026_2:'Artificial Intelligence Won\'t Replace Marketing. Average Marketing Will.',
-    readmore:'Read more →', blog_all_btn:'All articles →',
+    readmore:'Read more →', blog_all_btn:'All articles →', linkedin_readmore:'Read on LinkedIn →',
     arhiva_eyebrow:'Archive', arhiva_h2:'Blog archive',
     arhiva_desc:'Older posts from Svijet Reklame, by year — for those who like to start from the beginning.',
     archive_all_btn:'Browse the full archive →',

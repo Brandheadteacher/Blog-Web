@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hr">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -194,9 +194,9 @@ html[data-lang="en"] .lang-hr{ display:none; }
     </nav>
     <div class="nav-cta">
       <div class="lang-switch" id="langSwitch">
-        <button type="button" data-lang="hr" aria-current="true">HR</button>
+        <button type="button" data-lang="hr" aria-current="false">HR</button>
         <span class="sep">/</span>
-        <button type="button" data-lang="en" aria-current="false">ENG</button>
+        <button type="button" data-lang="en" aria-current="true">ENG</button>
       </div>
       <a class="btn btn-primary btn-sm lang-hr" href="index.html#suradnja">Zatraži konzultacije</a>
       <a class="btn btn-primary btn-sm lang-en" href="index.html#suradnja">Request a consultation</a>
@@ -544,11 +544,10 @@ html[data-lang="en"] .lang-hr{ display:none; }
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-var CURRENT_LANG = 'hr';
-try{
-  var saved = localStorage.getItem('bht-lang');
-  if(saved === 'hr' || saved === 'en') CURRENT_LANG = saved;
-}catch(e){}
+// This article always opens in English by default, regardless of any
+// HR/EN preference saved elsewhere on the site. The toggle still works
+// and still saves the visitor's choice for the rest of the site.
+var CURRENT_LANG = 'en';
 
 function applyLang(lang){
   CURRENT_LANG = lang;
